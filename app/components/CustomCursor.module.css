@@ -1,0 +1,70 @@
+.cursorDot {
+    width: 8px;
+    height: 8px;
+    background-color: var(--sky-500);
+    border-radius: 50%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    /* Start centered */
+    transition: width 0.3s, height 0.3s, background-color 0.3s, opacity 0.3s;
+    margin-left: -4px;
+    /* Center offset manually if needed, but transform handles it usually. keeping simple */
+    margin-top: -4px;
+    opacity: 0;
+}
+
+.cursorRing {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--sky-400);
+    border-radius: 50%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    /* Behind dot */
+    transition: width 0.3s, height 0.3s, background-color 0.3s, opacity 0.3s, transform 0.1s ease-out;
+    /* Slight lag for ring */
+    margin-left: -20px;
+    margin-top: -20px;
+    opacity: 0;
+    mix-blend-mode: difference;
+    /* Cool blending effect */
+}
+
+/* Visibility */
+.cursorDot.visible,
+.cursorRing.visible {
+    opacity: 1;
+}
+
+/* Hover State */
+.cursorDot.hovering {
+    width: 0;
+    /* Dot disappears or merges */
+    height: 0;
+    opacity: 0;
+}
+
+.cursorRing.hovering {
+    width: 60px;
+    height: 60px;
+    background-color: rgba(14, 165, 233, 0.1);
+    /* Slight fill */
+    border-color: var(--sky-500);
+    mix-blend-mode: normal;
+}
+
+@media (max-width: 768px) {
+
+    .cursorDot,
+    .cursorRing {
+        display: none;
+        /* Hide on mobile */
+    }
+}

@@ -1,0 +1,628 @@
+/* Layout */
+.page {
+    background: white;
+    min-height: 100vh;
+    padding-top: 100px;
+    /* Space for fixed nav */
+    color: var(--navy-900, #0f172a);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* Hero */
+.hero {
+    padding: 4rem 0 6rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.title {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 800;
+    margin-bottom: 1rem;
+    line-height: 1.1;
+    background: linear-gradient(135deg, #0f172a 0%, #334155 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.subtitle {
+    font-size: 1.25rem;
+    color: #64748b;
+    max-width: 600px;
+    margin: 0 auto 3rem;
+    line-height: 1.6;
+}
+
+.description {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #475569;
+    max-width: 800px;
+    margin: 0 auto 4rem;
+}
+
+/* Visual Mockups Container */
+.visualContainer {
+    margin: 4rem auto;
+    max-width: 900px;
+    perspective: 1000px;
+    display: flex;
+    justify-content: center;
+}
+
+/* Mockup Types */
+.mockup {
+    background: #1e293b;
+    /* Dark theme default */
+    border-radius: 12px;
+    box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    animation: slideUp 0.8s ease-out;
+    width: 100%;
+    max-width: 800px;
+}
+
+/* Code Mockup */
+.codeMockup {
+    padding: 2rem;
+    font-family: 'Courier New', monospace;
+    color: #e2e8f0;
+    text-align: left;
+}
+
+.codeLine {
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.keyword {
+    color: #c084fc;
+}
+
+.string {
+    color: #86efac;
+}
+
+.func {
+    color: #60a5fa;
+}
+
+/* Dashboard Mockup */
+.dashboardMockup {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    height: 400px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    text-align: left;
+}
+
+.dashSidebar {
+    background: white;
+    border-right: 1px solid #e2e8f0;
+    padding: 1rem;
+}
+
+.dashContent {
+    padding: 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    align-content: start;
+}
+
+.dashCard {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.bar {
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 4px;
+    margin-top: 0.5rem;
+    width: 60%;
+}
+
+.bar.long {
+    width: 80%;
+    background: #0ea5e9;
+}
+
+/* =========================================
+   NEW VISUALS
+   ========================================= */
+
+/* AI Automation: Neural Nexus */
+.neuralContainer {
+    width: 100%;
+    height: 400px;
+    background: radial-gradient(circle at center, #0f172a 0%, #020617 100%);
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 20px 50px rgba(14, 165, 233, 0.15);
+    border: 1px solid rgba(14, 165, 233, 0.2);
+}
+
+.neuralNode {
+    width: 80px;
+    height: 80px;
+    background: radial-gradient(circle at 30% 30%, #38bdf8, #0ea5e9);
+    border-radius: 50%;
+    box-shadow: 0 0 30px rgba(14, 165, 233, 0.6), 0 0 60px rgba(14, 165, 233, 0.3);
+    z-index: 10;
+    animation: neuralPulse 3s ease-in-out infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.neuralIcon {
+    color: white;
+    width: 40px;
+    height: 40px;
+}
+
+.neuralOrbit {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border: 1px solid rgba(14, 165, 233, 0.3);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.neuralOrbit:nth-child(2) {
+    width: 200px;
+    height: 200px;
+    animation: spin 10s linear infinite;
+}
+
+.neuralOrbit:nth-child(3) {
+    width: 350px;
+    height: 350px;
+    border-color: rgba(14, 165, 233, 0.15);
+    animation: spin 15s linear infinite reverse;
+}
+
+.neuralDot {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: #38bdf8;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #38bdf8;
+    top: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.connectionLine {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 2px;
+    height: 100px;
+    background: linear-gradient(to bottom, rgba(14, 165, 233, 0.8), transparent);
+    transform-origin: top center;
+    animation: scanLine 4s ease-in-out infinite;
+}
+
+@keyframes neuralPulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 30px rgba(14, 165, 233, 0.6);
+    }
+
+    50% {
+        transform: scale(1.1);
+        box-shadow: 0 0 50px rgba(14, 165, 233, 0.8), 0 0 80px rgba(14, 165, 233, 0.4);
+    }
+}
+
+@keyframes spin {
+    from {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+/* UI/UX Design: Floating Interface */
+.interfaceContainer {
+    width: 100%;
+    height: 450px;
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+    perspective: 1200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.interfaceGroup {
+    position: relative;
+    width: 300px;
+    height: 400px;
+    transform-style: preserve-3d;
+    transform: rotateX(10deg) rotateY(-10deg);
+    animation: float3D 6s ease-in-out infinite;
+}
+
+.floatingLayer {
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    gap: 15px;
+    transition: transform 0.3s;
+}
+
+.layerBase {
+    transform: translateZ(0px);
+    z-index: 1;
+}
+
+.layerMid {
+    transform: translateZ(40px) scale(0.9) translateY(-20px);
+    background: rgba(255, 255, 255, 0.7);
+    z-index: 2;
+    height: 80%;
+}
+
+.layerTop {
+    transform: translateZ(80px) scale(0.8) translateY(-40px);
+    background: rgba(14, 165, 233, 0.1);
+    border: 2px solid #0ea5e9;
+    z-index: 3;
+    height: 60%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #0ea5e9;
+    font-weight: 700;
+}
+
+.skeletonLine {
+    height: 12px;
+    background: #e2e8f0;
+    border-radius: 6px;
+    width: 100%;
+}
+
+.skeletonCircle {
+    width: 40px;
+    height: 40px;
+    background: #e2e8f0;
+    border-radius: 50%;
+}
+
+@keyframes float3D {
+
+    0%,
+    100% {
+        transform: rotateX(10deg) rotateY(-10deg) translateY(0);
+    }
+
+    50% {
+        transform: rotateX(15deg) rotateY(-5deg) translateY(-20px);
+    }
+}
+
+/* Features Grid */
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin: 4rem 0;
+}
+
+.featureCard {
+    background: #f8fafc;
+    padding: 2rem;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    transition: transform 0.2s;
+}
+
+.featureCard:hover {
+    transform: translateY(-5px);
+    border-color: #0ea5e9;
+}
+
+/* Workflow */
+.workflow {
+    background: #0f172a;
+    color: white;
+    padding: 4rem 2rem;
+    border-radius: 20px;
+    margin-bottom: 4rem;
+}
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.stepTitle {
+    color: #0ea5e9;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+/* CTA */
+.ctaSection {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.backLink {
+    display: inline-block;
+    margin-top: 2rem;
+    color: #64748b;
+    text-decoration: none;
+}
+
+.backLink:hover {
+    color: #0ea5e9;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 768px) {
+    .steps {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboardMockup {
+        display: none;
+    }
+
+    /* Hide complex mock on mobile */
+}
+
+/* =========================================
+   STRIPE-INSPIRE TECH SECTION
+   ========================================= */
+
+.stripeSection {
+    margin: 6rem 0;
+    padding: 6rem 0;
+    background: #0f172a;
+    /* Dark navy background */
+    color: white;
+    border-radius: 24px;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    /* Create stacking context */
+}
+
+/* Background grid effect */
+.stripeSection::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    z-index: -1;
+    mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+    -webkit-mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+}
+
+.stripeContent {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.stripeHeader {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 5rem;
+}
+
+.stripeTitle {
+    font-size: 2.5rem;
+    /* clamp(2rem, 4vw, 3rem) */
+    font-weight: 800;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.02em;
+    background: linear-gradient(to right, #ffffff, #94a3b8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.stripeGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+/* Feature List (Left Side) */
+.techFeature {
+    display: flex;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-left: 3px solid transparent;
+}
+
+.techFeature:hover,
+.techFeature.active {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.techFeature.active {
+    border-left-color: #0ea5e9;
+}
+
+.techLine {
+    height: 100%;
+    width: 2px;
+    background: #334155;
+    position: relative;
+}
+
+.techContent h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #e2e8f0;
+    margin-bottom: 0.5rem;
+}
+
+.techContent p {
+    font-size: 0.95rem;
+    color: #94a3b8;
+    line-height: 1.6;
+}
+
+/* Code Terminal (Right Side) */
+.codeTerminal {
+    background: #020617;
+    /* Very dark */
+    border-radius: 12px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9rem;
+    position: relative;
+    min-height: 600px;
+}
+
+.terminalHeader {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 0.75rem 1rem;
+    display: flex;
+    gap: 0.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.terminalDot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #334155;
+}
+
+.terminalDot:nth-child(1) {
+    background: #ef4444;
+}
+
+.terminalDot:nth-child(2) {
+    background: #eab308;
+}
+
+.terminalDot:nth-child(3) {
+    background: #22c55e;
+}
+
+.terminalWindow {
+    padding: 1.5rem;
+    color: #e2e8f0;
+    line-height: 1.6;
+}
+
+.c-kw {
+    color: #c084fc;
+}
+
+/* Keyword: purple */
+.c-fn {
+    color: #60a5fa;
+}
+
+/* Function: blue */
+.c-str {
+    color: #86efac;
+}
+
+/* String: green */
+.c-obj {
+    color: #f472b6;
+}
+
+/* Object/Prop: pink */
+.c-num {
+    color: #fca5a5;
+}
+
+/* Number: red-orange */
+.c-com {
+    color: #64748b;
+    font-style: italic;
+}
+
+/* Comment: gray */
+
+/* Animation for typing effect */
+.cursor {
+    display: inline-block;
+    width: 8px;
+    height: 1.2em;
+    background: #0ea5e9;
+    vertical-align: middle;
+    animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+@media (max-width: 900px) {
+    .stripeGrid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .stripeTitle {
+        font-size: 2rem;
+    }
+}

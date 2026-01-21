@@ -1,0 +1,161 @@
+.roiCard {
+    background: var(--neutral-50, #fff);
+    border: 1px solid var(--neutral-200, #e2e8f0);
+    border-radius: 24px;
+    padding: 2rem;
+    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.05);
+    max-width: 800px;
+    margin: 4rem auto;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.roiCard:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 25px 50px -12px rgba(14, 165, 233, 0.15);
+    border-color: var(--sky-200, #bae6fd);
+}
+
+.roiHeader {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.roiIconBg {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, var(--sky-500), var(--sky-600));
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.roiTitle {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--navy-900, #0f172a);
+    margin: 0;
+}
+
+.roiSubtitle {
+    color: var(--navy-600, #475569);
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+.roiBody {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 3rem;
+    align-items: center;
+}
+
+.roiInputs {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.inputGroup label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--navy-700, #334155);
+    margin-bottom: 0.5rem;
+}
+
+.sliderContainer {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.slider {
+    flex: 1;
+    -webkit-appearance: none;
+    height: 6px;
+    background: var(--neutral-200, #e2e8f0);
+    border-radius: 3px;
+    outline: none;
+}
+
+.slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    background: var(--sky-500, #0ea5e9);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.1s;
+    box-shadow: 0 2px 6px rgba(14, 165, 233, 0.4);
+}
+
+.slider::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+}
+
+.valueDisplay {
+    min-width: 60px;
+    font-weight: 700;
+    color: var(--sky-600, #0284c7);
+    text-align: right;
+}
+
+.roiResult {
+    background: linear-gradient(135deg, var(--navy-900, #0f172a), var(--navy-800, #1e293b));
+    padding: 2rem;
+    border-radius: 16px;
+    text-align: center;
+    color: white;
+    position: relative;
+}
+
+.roiResult::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+}
+
+.resultLabel {
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.8rem;
+    opacity: 0.8;
+    margin-bottom: 0.5rem;
+}
+
+.resultValue {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--sky-400, #38bdf8);
+    margin-bottom: 0.5rem;
+    text-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
+}
+
+.resultSub {
+    font-size: 0.85rem;
+    opacity: 0.7;
+}
+
+@media (max-width: 768px) {
+    .roiBody {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .roiCard {
+        padding: 1.5rem;
+        margin: 2rem 1rem;
+    }
+}

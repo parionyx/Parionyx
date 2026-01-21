@@ -1,0 +1,251 @@
+.overlay {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 23, 42, 0.85);
+    /* Slightly darker */
+    backdrop-filter: blur(12px);
+    /* Increased blur */
+    z-index: 99999;
+    /* Ensure it's on top of everything */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.modal {
+    background: var(--neutral-50, #fff);
+    width: 90%;
+    max-width: 600px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    position: relative;
+    animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.closeBtn {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    background: white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border: none;
+    cursor: pointer;
+    color: var(--navy-600, #475569);
+    padding: 0.5rem;
+    border-radius: 50%;
+    transition: all 0.2s;
+    z-index: 100;
+    /* Important */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.closeBtn:hover {
+    background: var(--neutral-100, #f1f5f9);
+}
+
+.progressBar {
+    height: 4px;
+    background: var(--neutral-100, #f1f5f9);
+    width: 100%;
+}
+
+.progressFill {
+    height: 100%;
+    background: var(--sky-500, #0ea5e9);
+    transition: width 0.3s ease;
+}
+
+.content {
+    padding: 3rem;
+}
+
+.qTitle {
+    font-size: 1.75rem;
+    color: var(--navy-900, #0f172a);
+    margin-bottom: 2rem;
+    text-align: center;
+    animation: fadeEnter 0.4s;
+}
+
+@keyframes fadeEnter {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Step 1: Grid */
+.cardGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.optionCard {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 2rem;
+    border: 1px solid var(--neutral-200, #e2e8f0);
+    border-radius: 16px;
+    background: white;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--navy-800);
+}
+
+.optionCard:hover {
+    border-color: var(--sky-500);
+    background: var(--neutral-50);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+}
+
+.cardIcon {
+    width: 32px;
+    height: 32px;
+    color: var(--sky-500);
+}
+
+/* Step 2: List */
+.listOptions {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.listBtn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 1.5rem;
+    border: 1px solid var(--neutral-200);
+    border-radius: 12px;
+    background: white;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--navy-800);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.listBtn:hover {
+    border-color: var(--sky-500);
+    padding-left: 2rem;
+    /* Slide effect */
+    color: var(--sky-600);
+}
+
+/* Step 3: Form */
+.inputGroup {
+    margin-bottom: 1.5rem;
+    text-align: left;
+}
+
+.inputGroup label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--navy-700);
+}
+
+.textInput,
+.textArea {
+    width: 100%;
+    padding: 1rem;
+    border: 1px solid var(--neutral-200);
+    border-radius: 10px;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: border 0.2s;
+}
+
+.textArea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.textInput:focus,
+.textArea:focus {
+    outline: none;
+    border-color: var(--sky-500);
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+}
+
+.formActions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 2rem;
+}
+
+.backBtn {
+    padding: 0.5rem 1rem;
+    background: none;
+    border: none;
+    color: var(--navy-500);
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.submitBtn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem 2rem;
+    background: linear-gradient(135deg, var(--sky-500), var(--sky-600));
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.submitBtn:hover {
+    transform: scale(1.05);
+}
+
+@media (max-width: 640px) {
+    .cardGrid {
+        grid-template-columns: 1fr;
+    }
+}
