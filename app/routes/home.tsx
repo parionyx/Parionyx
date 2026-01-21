@@ -261,7 +261,7 @@ export default function Home() {
           </div>
 
 
-          <div className={styles.servicesGrid} style={{ gridTemplateColumns: 'repeat(4, 1fr)', gap: 'var(--space-6)' }}>
+          <div className={styles.howWeWorkGrid}>
             {howWeWork.map((item, index) => (
               <div key={index} className={styles.serviceCard} style={{ animationDelay: `${index * 0.1}s` }}>
                 <div className={styles.serviceCardInner} style={{ height: 'auto', minHeight: '250px', background: 'rgba(255,255,255,0.8)', border: '1px solid #e2e8f0' }}>
