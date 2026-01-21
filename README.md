@@ -1,5 +1,4 @@
-<<<<<<< HEAD
-# Welcome to React Router!
+# Parionyx Tech Solutions
 
 A modern, production-ready template for building full-stack React applications using React Router.
 
@@ -62,6 +61,3 @@ Make sure to deploy the output of `npm run build`
 │   ├── client/    # Static assets
 │   └── server/    # Server-side code
 ```
-=======
-# https-github.com-Parionyx-Tech-Solutions
->>>>>>> 64c00cf0a29f7c1a8e4a8172c8ab5f0eb127362f
