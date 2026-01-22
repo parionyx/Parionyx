@@ -107,6 +107,23 @@ export default function Home() {
 
   return (
     <div className={styles.page}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": faq.map(item => ({
+              "@type": "Question",
+              "name": item.question,
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": item.answer
+              }
+            }))
+          }),
+        }}
+      />
       <ProjectWizard isOpen={isWizardOpen} onClose={() => setIsWizardOpen(false)} />
 
       {/* Hero Section */}

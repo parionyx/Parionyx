@@ -24,8 +24,8 @@
   margin: var(--space-4) auto auto;
   max-width: 1300px;
   padding: var(--space-3) var(--space-5);
-  background: rgba(255, 255, 255, 0.70);
-  /* Increased visibility */
+  background: rgba(255, 255, 255, 0.3);
+  /* Even more transparent */
   backdrop-filter: blur(15px);
   -webkit-backdrop-filter: blur(15px);
   border: 1px solid rgba(255, 255, 255, 0.1);
@@ -38,8 +38,8 @@
 }
 
 .navScrolled {
-  background: rgba(255, 255, 255, 0.85);
-  /* More solid on scroll */
+  background: rgba(255, 255, 255, 0.4);
+  /* 40% opacity as requested */
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   box-shadow:

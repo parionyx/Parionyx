@@ -23,8 +23,8 @@
 }
 
 .navScrolled {
-    background: rgba(255, 255, 255, 0.4);
-    /* 40% scrolled transparency */
+    background: rgba(255, 255, 255, 0.3);
+    /* 30% scrolled transparency */
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     box-shadow:

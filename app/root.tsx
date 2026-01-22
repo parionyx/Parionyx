@@ -5,6 +5,7 @@ import type { Route } from "./+types/root";
 import { Toaster } from "./components/ui/toaster/toaster";
 import Loader from "./components/Loader";
 import Navbar from "./components/Navbar";
+import NotFound from "./routes/not-found";
 
 import "./styles/reset.css";
 import "./styles/global.css";
@@ -15,7 +16,6 @@ import "./styles/tokens/decorations.css";
 import "./styles/tokens/spacings.css";
 import "./styles/tokens/typography.css";
 import "./styles/theme.css";
-import favicon from "/favicon.svg";
 
 export const links: Route.LinksFunction = () => [
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -26,8 +26,8 @@ export const links: Route.LinksFunction = () => [
   },
   {
     rel: "icon",
-    href: favicon,
-    type: "image/svg+xml",
+    href: "/favicon.png",
+    type: "image/png",
   },
   {
     rel: "stylesheet",
@@ -37,9 +37,9 @@ export const links: Route.LinksFunction = () => [
 
 export const meta: Route.MetaFunction = () => {
   return [
-    { title: "Parionyx Tech Solutions" },
+    { title: "Parionyx" },
     { name: "description", content: "Automate Tomorrow, Today" },
-    { property: "og:site_name", content: "Parionyx Tech Solutions" },
+    { property: "og:site_name", content: "Parionyx" },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
   ];
@@ -51,8 +51,32 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link rel="canonical" href="https://parionyx.com" />
         <Meta />
         <Links />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              "name": "Parionyx",
+              "url": "https://parionyx.com",
+              "logo": "https://parionyx.com/parionyx-logo.png",
+              "description": "Automate Tomorrow, Today. We design real AI systems, software, and automation that run business operations.",
+              "contactPoint": {
+                "@type": "ContactPoint",
+                "telephone": "+91-7678680338",
+                "contactType": "customer service",
+                "areaServed": "Global"
+              },
+              "sameAs": [
+                "https://www.linkedin.com/company/parionyx",
+                "https://twitter.com/parionyx"
+              ]
+            }),
+          }}
+        />
       </head>
       <body>
         {children}
@@ -84,6 +108,10 @@ export default function App() {
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
+  if (isRouteErrorResponse(error) && error.status === 404) {
+    return <NotFound />;
+  }
+
   let message = "Oops!";
   let details = "An unexpected error occurred.";
   let stack: string | undefined;
@@ -97,11 +125,11 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   }
 
   return (
-    <main>
+    <main style={{ padding: "2rem", fontFamily: "system-ui, sans-serif" }}>
       <h1>{message}</h1>
       <p>{details}</p>
       {stack && (
-        <pre>
+        <pre style={{ overflowX: "auto", padding: "1rem", background: "#f4f4f5", borderRadius: "4px" }}>
           <code>{stack}</code>
         </pre>
       )}
