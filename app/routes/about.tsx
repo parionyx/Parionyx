@@ -45,9 +45,9 @@ export default function About() {
       image: "/aarzoo-panwar.jpg",
     },
     {
-      name: "Priya Patel",
+      name: "Abhishek Verma",
       role: "CTO",
-      image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80",
+      image: "/abhishek-verma.jpg",
     },
     {
       name: "Amit Kumar",
