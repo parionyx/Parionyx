@@ -87,7 +87,7 @@ export default function Footer() {
                 </div>
             </div>
             <div className={styles.footerBottom}>
-                <p className={styles.footerCopyright}>© 2024 PARIONYX TECH SOLUTIONS. ALL RIGHTS RESERVED.</p>
+                <p className={styles.footerCopyright}>© 2026 PARIONYX TECH SOLUTIONS. ALL RIGHTS RESERVED.</p>
                 <div className={styles.footerLinks}>
                     <Link to="/privacy" className={styles.footerBottomLink}>
                         PRIVACY POLICY
