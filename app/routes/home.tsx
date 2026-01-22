@@ -213,26 +213,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Visual Break 1 - Particle Wave */}
-      <div className={styles.visualBreak}>
-        <div className={styles.particleContainer}>
-          {[...Array(30)].map((_, i) => (
-            <div
-              key={i}
-              className={styles.particle}
-              style={{
-                left: `${Math.random() * 100}%`,
-                animationDelay: `${Math.random() * 3}s`,
-                animationDuration: `${3 + Math.random() * 4}s`,
-              }}
-            />
-          ))}
-        </div>
-        <div className={styles.wavyText}>
-          <span>Innovation</span>
-          <span className={styles.highlight}>at Scale</span>
-        </div>
-      </div>
+
 
       {/* Tech Stack - The Authority */}
       <section id="techStack" className={`${styles.techStack} ${styles.animateOnScroll}`}>
@@ -252,19 +233,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Visual Break 2 - Morphing Blob */}
-      <div className={styles.visualBreak2}>
-        <div className={styles.morphingBlob}></div>
-        <div className={styles.morphingBlob2}></div>
-        <div className={styles.splitText}>
-          <div className={styles.splitLine}>
-            <span>Driving</span>
-          </div>
-          <div className={styles.splitLine}>
-            <span className={styles.highlight}>Results</span>
-          </div>
-        </div>
-      </div>
+
 
       {/* How We Work (Replacing Portfolio) */}
       <section id="howWeWork" className={`${styles.portfolio} ${styles.animateOnScroll}`} style={{ background: '#ffffff', padding: '6rem 2rem' }}>
@@ -291,16 +260,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Visual Break 3 - Glitch Effect */}
-      <div className={styles.visualBreak3}>
-        <div className={styles.scanline}></div>
-        <div className={styles.glitchWrapper}>
-          <h2 className={styles.glitchText} data-text="TRUSTED WORLDWIDE">
-            TRUSTED WORLDWIDE
-          </h2>
-        </div>
-        <div className={styles.gridPattern}></div>
-      </div>
+
 
       {/* FAQ Section */}
       <section id="faq" className={`${styles.faqSection} ${styles.animateOnScroll}`}>
