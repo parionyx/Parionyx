@@ -5,6 +5,17 @@ import {
   ArrowRight,
   Plus,
   Minus,
+  Sparkles,
+  Bot,
+  ShieldCheck,
+  BarChart3,
+  MessageCircleMore,
+  Zap,
+  Play,
+  Rocket,
+  Workflow,
+  Smartphone,
+  BadgeCheck,
 } from "lucide-react";
 import classNames from "classnames";
 
@@ -104,6 +115,78 @@ export default function Home() {
     setOpenFaqIndex(openFaqIndex === index ? null : index);
   };
 
+  const launchFeatures = [
+    "AI CRM",
+    "Lead Capture",
+    "Shared Inbox",
+    "Automation",
+    "AI Agent",
+    "Analytics",
+    "Pipeline",
+    "Mobile App",
+    "Meta API",
+  ];
+
+  const whyBuiltPoints = [
+    "Scattered leads",
+    "Personal WhatsApp numbers",
+    "Manual follow-ups",
+    "Poor visibility",
+    "Missed bookings",
+  ];
+
+  const oneXDifferentiators = [
+    {
+      title: "AI-powered CRM",
+      description: "Turn every lead into a guided next step with AI-led qualification and prioritization.",
+      icon: Sparkles,
+    },
+    {
+      title: "Shared Team Inbox",
+      description: "Centralize sales conversations, WhatsApp threads, and deal updates in one place.",
+      icon: MessageCircleMore,
+    },
+    {
+      title: "Visual Sales Pipeline",
+      description: "Track the entire journey from inquiry to booking with clarity and momentum.",
+      icon: Workflow,
+    },
+    {
+      title: "Automation Builder",
+      description: "Create no-code workflows that trigger follow-ups, alerts, and handoffs instantly.",
+      icon: Zap,
+    },
+    {
+      title: "AI Lead Qualification",
+      description: "Grade incoming prospects automatically so high-intent deals never slip through.",
+      icon: BadgeCheck,
+    },
+    {
+      title: "WhatsApp Broadcast",
+      description: "Launch campaigns, updates, and reminders with a premium communication layer.",
+      icon: Bot,
+    },
+    {
+      title: "Marketing Analytics",
+      description: "Measure ROI, campaign performance, and team velocity from one live dashboard.",
+      icon: BarChart3,
+    },
+    {
+      title: "Enterprise Security",
+      description: "Protect client data with secure collaboration standards and controlled access.",
+      icon: ShieldCheck,
+    },
+    {
+      title: "Mobile Apps",
+      description: "Stay connected on the move with purpose-built mobile experiences for your team.",
+      icon: Smartphone,
+    },
+    {
+      title: "Official Meta API",
+      description: "Connect directly with WhatsApp business workflows using the official Meta stack.",
+      icon: Bot,
+    },
+  ];
 
   return (
     <div className={styles.page}>
@@ -181,6 +264,207 @@ export default function Home() {
               <div className={styles.trustLabel}>{item.label}</div>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* OneX Launch Section */}
+      <section id="productLaunch" className={`${styles.launchSection} ${styles.animateOnScroll}`}>
+        <div className={styles.launchBackground} aria-hidden="true" />
+        <div className={styles.launchShell}>
+          <div className={styles.launchHeader}>
+            <div className={styles.launchBadge}>
+              <Sparkles className={styles.launchBadgeIcon} />
+              NEW PRODUCT LAUNCHED
+            </div>
+            <h2 className={styles.launchTitle}>Meet OneX — Our flagship AI CRM platform for modern real estate teams</h2>
+            <p className={styles.launchDescription}>
+              Parionyx has officially launched OneX CRM — an AI-powered platform built specifically for real estate businesses.
+              It helps teams capture leads, automate follow-ups, manage WhatsApp conversations, track deals, qualify leads
+              using AI, and close more sales from one platform.
+            </p>
+
+            <div className={styles.launchActions}>
+              <a
+                href="https://onex.parionyx.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.launchPrimaryButton}
+              >
+                Explore OneX
+                <ArrowRight className={styles.launchActionIcon} />
+              </a>
+              <a
+                href="https://onex.parionyx.in/demo"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.launchSecondaryButton}
+              >
+                Book Demo
+                <Play className={styles.launchActionIcon} />
+              </a>
+            </div>
+
+            <div className={styles.launchPills}>
+              {launchFeatures.map((feature) => (
+                <span key={feature} className={styles.launchPill}>
+                  {feature}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className={styles.launchPreview}>
+            <div className={styles.previewCard}>
+              <div className={styles.previewTopBar}>
+                <div className={styles.previewDots}>
+                  <span />
+                  <span />
+                  <span />
+                </div>
+                <div className={styles.previewWindowLabel}>OneX CRM</div>
+              </div>
+
+              <div className={styles.previewBody}>
+                <div className={styles.previewSidebar}>
+                  <div className={styles.previewSidebarItem}>Leads</div>
+                  <div className={styles.previewSidebarItem}>Pipeline</div>
+                  <div className={styles.previewSidebarItem}>Inbox</div>
+                  <div className={styles.previewSidebarItem}>Reports</div>
+                </div>
+
+                <div className={styles.previewMain}>
+                  <div className={styles.previewHeroPanel}>
+                    <div>
+                      <div className={styles.previewEyebrow}>AI Sales Command Center</div>
+                      <h3 className={styles.previewHeroTitle}>From lead capture to booking in one flow.</h3>
+                    </div>
+                    <div className={styles.previewMetricCard}>
+                      <span>+42%</span>
+                      <small>Qualified leads</small>
+                    </div>
+                  </div>
+
+                  <div className={styles.previewGrid}>
+                    <div className={styles.previewMiniCard}>
+                      <MessageCircleMore className={styles.previewIcon} />
+                      <div>
+                        <strong>Shared Inbox</strong>
+                        <span>WhatsApp + CRM</span>
+                      </div>
+                    </div>
+                    <div className={styles.previewMiniCard}>
+                      <BarChart3 className={styles.previewIcon} />
+                      <div>
+                        <strong>ROI Analytics</strong>
+                        <span>Real-time visibility</span>
+                      </div>
+                    </div>
+                    <div className={styles.previewMiniCard}>
+                      <Zap className={styles.previewIcon} />
+                      <div>
+                        <strong>Automation</strong>
+                        <span>No-code workflows</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className={styles.previewFloatingCardA}>
+              <Bot className={styles.previewFloatingIcon} />
+              <span>AI Agent</span>
+            </div>
+
+            <div className={styles.previewFloatingCardB}>
+              <ShieldCheck className={styles.previewFloatingIcon} />
+              <span>Enterprise Security</span>
+            </div>
+          </div>
+
+          <div className={styles.launchTrustRow}>
+            <span>Built by Parionyx Tech Solutions</span>
+            <span>Designed for high-growth real estate teams</span>
+          </div>
+        </div>
+      </section>
+
+      <section className={`${styles.whySection} ${styles.animateOnScroll}`}>
+        <div className={styles.whySectionShell}>
+          <div className={styles.whyHeader}>
+            <div className={styles.whyEyebrow}>Why We Built OneX</div>
+            <h3 className={styles.whyTitle}>Real estate teams deserve one intelligent system for every opportunity.</h3>
+            <p className={styles.whyText}>
+              Traditional sales motion breaks down when leads are scattered across forms, calls, and personal WhatsApp numbers.
+              OneX brings the entire process into one clean and measurable workspace.
+            </p>
+          </div>
+
+          <div className={styles.whyList}>
+            {whyBuiltPoints.map((point) => (
+              <div key={point} className={styles.whyItem}>
+                {point}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className={`${styles.differentSection} ${styles.animateOnScroll}`}>
+        <div className={styles.differentShell}>
+          <div className={styles.differentHeader}>
+            <div className={styles.whyEyebrow}>What Makes OneX Different</div>
+            <h3 className={styles.whyTitle}>A premium CRM designed for modern teams that move fast.</h3>
+          </div>
+
+          <div className={styles.differentGrid}>
+            {oneXDifferentiators.map((item) => {
+              const Icon = item.icon;
+              return (
+                <article key={item.title} className={styles.differentCard}>
+                  <div className={styles.differentIconWrap}>
+                    <Icon className={styles.differentIcon} />
+                  </div>
+                  <h4 className={styles.differentCardTitle}>{item.title}</h4>
+                  <p className={styles.differentCardText}>{item.description}</p>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className={`${styles.bottomCtaSection} ${styles.animateOnScroll}`}>
+        <div className={styles.bottomCtaShell}>
+          <div className={styles.bottomCtaContent}>
+            <div className={styles.whyEyebrow}>OneX in Action</div>
+            <h3 className={styles.bottomCtaTitle}>Ready to see OneX in action?</h3>
+            <p className={styles.bottomCtaText}>
+              Explore the platform built to help modern real estate businesses capture more leads, automate operations,
+              and close deals faster.
+            </p>
+          </div>
+
+          <div className={styles.bottomCtaActions}>
+            <a
+              href="https://onex.parionyx.in/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.launchPrimaryButton}
+            >
+              Explore OneX
+              <ArrowRight className={styles.launchActionIcon} />
+            </a>
+            <a
+              href="https://onex.parionyx.in/demo"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.launchSecondaryButton}
+            >
+              Start Free Trial
+              <Rocket className={styles.launchActionIcon} />
+            </a>
+          </div>
         </div>
       </section>
 

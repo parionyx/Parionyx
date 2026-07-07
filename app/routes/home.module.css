@@ -2,6 +2,555 @@
    PREMIUM WHITE THEME - PARIONYX
    =========================== */
 
+.launchSection {
+  position: relative;
+  padding: 7rem 1.5rem 5rem;
+  background: linear-gradient(135deg, #f8fbff 0%, #ffffff 48%, #f5f9ff 100%);
+  overflow: hidden;
+}
+
+.launchBackground {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(14, 165, 233, 0.16) 0%, transparent 32%),
+    radial-gradient(circle at 90% 15%, rgba(59, 130, 246, 0.14) 0%, transparent 28%),
+    linear-gradient(135deg, rgba(255,255,255,0.8), rgba(248,250,252,0.9));
+  pointer-events: none;
+}
+
+.launchShell {
+  position: relative;
+  max-width: 1320px;
+  margin: 0 auto;
+  display: grid;
+  gap: 2.5rem;
+}
+
+.launchHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.25rem;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.launchBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(14, 165, 233, 0.18);
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(14px);
+  color: #0369a1;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  box-shadow: 0 10px 30px rgba(14, 165, 233, 0.09);
+}
+
+.launchBadgeIcon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.launchTitle {
+  font-size: clamp(2rem, 3.2vw, 3.25rem);
+  line-height: 1.08;
+  font-weight: 800;
+  color: #0f1729;
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+
+.launchDescription {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: #475569;
+  max-width: 760px;
+}
+
+.launchActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  padding-top: 0.5rem;
+}
+
+.launchPrimaryButton,
+.launchSecondaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-width: 176px;
+  padding: 0.95rem 1.35rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.98rem;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.launchPrimaryButton {
+  color: #ffffff;
+  background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+  box-shadow: 0 18px 40px rgba(37, 99, 235, 0.24);
+}
+
+.launchPrimaryButton:hover,
+.launchSecondaryButton:hover {
+  transform: translateY(-2px);
+}
+
+.launchSecondaryButton {
+  border: 1px solid rgba(14, 165, 233, 0.22);
+  background: rgba(255, 255, 255, 0.85);
+  color: #0f1729;
+  box-shadow: 0 14px 32px rgba(15, 23, 41, 0.07);
+}
+
+.launchActionIcon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.launchPills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.7rem;
+  padding-top: 0.25rem;
+}
+
+.launchPill {
+  padding: 0.55rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid rgba(14, 165, 233, 0.15);
+  background: rgba(255, 255, 255, 0.7);
+  color: #0f3b5b;
+  font-size: 0.86rem;
+  font-weight: 600;
+  box-shadow: 0 8px 18px rgba(14, 165, 233, 0.06);
+}
+
+.launchPreview {
+  position: relative;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.25rem 0 0;
+}
+
+.previewCard {
+  position: relative;
+  border-radius: 32px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(255, 255, 255, 0.84);
+  box-shadow: 0 30px 80px rgba(15, 23, 41, 0.12);
+  backdrop-filter: blur(24px);
+  overflow: hidden;
+}
+
+.previewCard::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.12), transparent 35%, rgba(255,255,255,0.8));
+  pointer-events: none;
+}
+
+.previewTopBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.75);
+  background: rgba(248, 250, 252, 0.72);
+}
+
+.previewDots {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.previewDots span {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 999px;
+  background: #cbd5e1;
+}
+
+.previewWindowLabel {
+  color: #475569;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.previewBody {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  min-height: 420px;
+}
+
+.previewSidebar {
+  padding: 1.25rem;
+  border-right: 1px solid rgba(226, 232, 240, 0.7);
+  background: rgba(248, 250, 252, 0.65);
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.previewSidebarItem {
+  padding: 0.7rem 0.85rem;
+  border-radius: 14px;
+  color: #334155;
+  font-size: 0.95rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.previewMain {
+  padding: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.previewHeroPanel {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+  padding: 1.2rem 1.25rem;
+  border-radius: 22px;
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.12), rgba(255,255,255,0.95));
+  border: 1px solid rgba(14, 165, 233, 0.16);
+}
+
+.previewEyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: #0369a1;
+}
+
+.previewHeroTitle {
+  margin: 0.25rem 0 0;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #0f1729;
+}
+
+.previewMetricCard {
+  min-width: 118px;
+  padding: 0.8rem 0.9rem;
+  border-radius: 18px;
+  background: #ffffff;
+  color: #0f1729;
+  box-shadow: 0 12px 25px rgba(15, 23, 41, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.previewMetricCard span {
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.previewMetricCard small {
+  color: #64748b;
+  font-size: 0.78rem;
+}
+
+.previewGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.previewMiniCard {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.95rem;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.previewMiniCard strong {
+  display: block;
+  font-size: 0.92rem;
+  color: #0f1729;
+}
+
+.previewMiniCard span {
+  display: block;
+  font-size: 0.8rem;
+  color: #64748b;
+  margin-top: 0.2rem;
+}
+
+.previewIcon {
+  width: 1.1rem;
+  height: 1.1rem;
+  color: #0ea5e9;
+}
+
+.previewFloatingCardA,
+.previewFloatingCardB {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.8rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 18px 40px rgba(15, 23, 41, 0.1);
+  backdrop-filter: blur(16px);
+  font-weight: 700;
+  color: #0f1729;
+}
+
+.previewFloatingCardA {
+  top: 10%;
+  right: -2%;
+}
+
+.previewFloatingCardB {
+  bottom: 8%;
+  left: -2%;
+}
+
+.previewFloatingIcon {
+  width: 1rem;
+  height: 1rem;
+  color: #0ea5e9;
+}
+
+.launchTrustRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  color: #64748b;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding-top: 0.25rem;
+}
+
+.whySection,
+.differentSection,
+.bottomCtaSection {
+  padding: 0 1.5rem 5rem;
+}
+
+.whySectionShell,
+.differentShell,
+.bottomCtaShell {
+  max-width: 1240px;
+  margin: 0 auto;
+  border-radius: 32px;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  background: linear-gradient(135deg, #ffffff 0%, #f8fbff 100%);
+  box-shadow: 0 20px 60px rgba(15, 23, 41, 0.06);
+}
+
+.whySectionShell {
+  padding: 3rem;
+  display: grid;
+  gap: 2rem;
+}
+
+.whyHeader,
+.differentHeader,
+.bottomCtaContent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.whyEyebrow {
+  color: #0ea5e9;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.whyTitle {
+  margin: 0;
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  line-height: 1.25;
+  color: #0f1729;
+  font-weight: 800;
+}
+
+.whyText,
+.differentCardText,
+.bottomCtaText {
+  margin: 0;
+  color: #475569;
+  line-height: 1.75;
+  font-size: 1rem;
+}
+
+.whyList {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.whyItem {
+  padding: 1rem;
+  border-radius: 20px;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  background: rgba(255, 255, 255, 0.8);
+  color: #0f1729;
+  font-weight: 600;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.9);
+}
+
+.differentShell {
+  padding: 3rem;
+  display: grid;
+  gap: 2rem;
+}
+
+.differentGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.differentCard {
+  padding: 1.4rem;
+  border-radius: 24px;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 12px 28px rgba(15, 23, 41, 0.04);
+}
+
+.differentIconWrap {
+  width: 2.8rem;
+  height: 2.8rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.14), rgba(37, 99, 235, 0.12));
+  margin-bottom: 0.9rem;
+}
+
+.differentIcon {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: #0ea5e9;
+}
+
+.differentCardTitle {
+  margin: 0 0 0.45rem;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #0f1729;
+}
+
+.bottomCtaShell {
+  padding: 2.5rem 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.bottomCtaActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+@media (max-width: 1024px) {
+  .previewBody {
+    grid-template-columns: 1fr;
+  }
+
+  .previewSidebar {
+    flex-direction: row;
+    border-right: 0;
+    border-bottom: 1px solid rgba(226, 232, 240, 0.7);
+    overflow-x: auto;
+  }
+
+  .previewGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .whyList,
+  .differentGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .launchSection {
+    padding: 5rem 1rem 3rem;
+  }
+
+  .launchTitle {
+    font-size: 2rem;
+  }
+
+  .launchDescription {
+    font-size: 0.98rem;
+  }
+
+  .previewHeroPanel {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .previewFloatingCardA,
+  .previewFloatingCardB {
+    position: static;
+    margin-top: 0.8rem;
+    width: fit-content;
+  }
+
+  .launchPreview {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .whySectionShell,
+  .differentShell,
+  .bottomCtaShell {
+    padding: 2rem 1.25rem;
+  }
+
+  .whyList,
+  .differentGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .bottomCtaShell {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
 .page {
   background: #ffffff;
   min-height: 100vh;
