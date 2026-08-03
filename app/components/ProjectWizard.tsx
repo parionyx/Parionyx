@@ -1,22 +1,27 @@
 import { useState } from "react";
 import styles from "./ProjectWizard.module.css";
-import { X, ArrowRight, Check, Sparkles, Code, Bot, Zap, Rocket, Calendar } from "lucide-react";
+import { X, ArrowRight, Check, Sparkles, Code, Bot, Zap, Rocket, Calendar, Loader2 } from "lucide-react";
+import { toast } from "sonner";
+import { submitToFormSubmit } from "../lib/formsubmit";
 
 interface ProjectWizardProps {
     isOpen: boolean;
     onClose: () => void;
 }
 
+const EMPTY_WIZARD_DATA = {
+    objective: "",
+    timeline: "",
+    type: "",
+    budget: "",
+    details: "",
+    email: "",
+};
+
 export default function ProjectWizard({ isOpen, onClose }: ProjectWizardProps) {
     const [step, setStep] = useState(1);
-    const [formData, setFormData] = useState({
-        objective: "",
-        timeline: "",
-        type: "",
-        budget: "",
-        details: "",
-        email: "",
-    });
+    const [formData, setFormData] = useState(EMPTY_WIZARD_DATA);
+    const [isSubmitting, setIsSubmitting] = useState(false);
 
     if (!isOpen) return null;
 
@@ -28,13 +33,32 @@ export default function ProjectWizard({ isOpen, onClose }: ProjectWizardProps) {
         handleNext();
     };
 
-    const handleSubmit = (e: React.FormEvent) => {
+    const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        // Here you would submit the data to a backend or email service
-        console.log(formData);
-        alert("Project request sent! We will contact you shortly.");
-        onClose();
-        setStep(1);
+        setIsSubmitting(true);
+
+        try {
+            await submitToFormSubmit({
+                Objective: formData.objective,
+                Timeline: formData.timeline,
+                "Project Type": formData.type,
+                Budget: formData.budget,
+                "Project Details": formData.details || "—",
+                Email: formData.email,
+                _subject: "New Project Request - Parionyx",
+                _template: "table",
+                _captcha: "false",
+            });
+
+            setFormData(EMPTY_WIZARD_DATA);
+            setStep(1);
+            onClose();
+            toast.success("Thank you! Your request has been submitted successfully. We'll contact you shortly.");
+        } catch {
+            toast.error("Submission failed. Please try again.");
+        } finally {
+            setIsSubmitting(false);
+        }
     };
 
     return (
@@ -161,9 +185,13 @@ export default function ProjectWizard({ isOpen, onClose }: ProjectWizardProps) {
                             </div>
 
                             <div className={styles.formActions}>
-                                <button type="button" className={styles.backBtn} onClick={handleBack}>Back</button>
-                                <button type="submit" className={styles.submitBtn}>
-                                    Send Request <Check size={18} />
+                                <button type="button" className={styles.backBtn} onClick={handleBack} disabled={isSubmitting}>Back</button>
+                                <button type="submit" className={styles.submitBtn} disabled={isSubmitting}>
+                                    {isSubmitting ? (
+                                        <><Loader2 size={18} style={{ animation: "spin 1s linear infinite" }} /> Sending...</>
+                                    ) : (
+                                        <>Send Request <Check size={18} /></>
+                                    )}
                                 </button>
                             </div>
                         </form>

@@ -4,6 +4,7 @@ import { Link } from "react-router";
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import classNames from "classnames";
+import Footer from "../components/Footer";
 
 export function meta({ }: Route.MetaArgs) {
   return [
@@ -100,6 +101,8 @@ export default function FAQ() {
           </a>
         </div>
       </div>
+
+      <Footer />
     </div>
   );
 }

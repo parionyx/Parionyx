@@ -1,4 +1,4 @@
-import { isRouteErrorResponse, Links, Meta, Outlet, Scripts, ScrollRestoration, useNavigation } from "react-router";
+import { isRouteErrorResponse, Links, Meta, Outlet, Scripts, ScrollRestoration, useNavigation, useLocation } from "react-router";
 import { useState, useEffect } from "react";
 
 import type { Route } from "./+types/root";
@@ -41,17 +41,22 @@ export const meta: Route.MetaFunction = () => {
     { name: "description", content: "Automate Tomorrow, Today" },
     { property: "og:site_name", content: "Parionyx" },
     { property: "og:type", content: "website" },
+    { property: "og:image", content: "https://parionyx.com/hero-parionyx.png" },
     { name: "twitter:card", content: "summary_large_image" },
+    { name: "twitter:image", content: "https://parionyx.com/hero-parionyx.png" },
   ];
 };
 
 export function Layout({ children }: { children: React.ReactNode }) {
+  const location = useLocation();
+  const canonicalUrl = `https://parionyx.com${location.pathname}`;
+
   return (
     <html lang="en" style={{ colorScheme: "light" }}>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link rel="canonical" href="https://parionyx.com" />
+        <link rel="canonical" href={canonicalUrl} />
         <Meta />
         <Links />
         <script
@@ -60,21 +65,45 @@ export function Layout({ children }: { children: React.ReactNode }) {
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Organization",
-              "name": "Parionyx",
+              "name": "Parionyx Tech Solutions",
               "url": "https://parionyx.com",
               "logo": "https://parionyx.com/parionyx-logo.png",
-              "description": "Automate Tomorrow, Today. We design real AI systems, software, and automation that run business operations.",
+              "description": "Your Technology Partner for Business Growth. We help businesses establish their digital presence, automate operations, and scale faster with AI, custom CRM, websites, and branding.",
               "contactPoint": {
                 "@type": "ContactPoint",
                 "telephone": "+91-7678680338",
                 "contactType": "customer service",
-                "areaServed": "Global"
+                "areaServed": "IN"
               },
               "sameAs": [
-                "https://www.linkedin.com/company/parionyx",
+                "https://www.linkedin.com/company/parionyx-tech-solutions",
                 "https://twitter.com/parionyx"
               ]
             }),
+          }}
+        />
+        
+        {/* Analytics Placeholders */}
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', 'G-XXXXXXXXXX');
+            `,
+          }}
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function(c,l,a,r,i,t,y){
+                  c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+                  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+                  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+              })(window, document, "clarity", "script", "XXXXXXX");
+            `,
           }}
         />
       </head>

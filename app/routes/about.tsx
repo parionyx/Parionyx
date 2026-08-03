@@ -1,146 +1,125 @@
 import type { Route } from "./+types/about";
 import styles from "./about.module.css";
 import { Target, Users, Award, Zap } from "lucide-react";
-import { Link } from "react-router";
+import { Link, useLoaderData } from "react-router";
+import Footer from "../components/Footer";
+import { client } from "../lib/sanity/client";
+import { aboutPageQuery } from "../lib/sanity/queries";
+import { urlFor } from "../lib/sanity/image";
+import { PortableText } from "../lib/sanity/portableText";
+import { mapSeoMetadata } from "../lib/sanity/seo";
 
-export function meta({ }: Route.MetaArgs) {
-  return [
-    { title: "About Us - Parionyx Tech Solutions" },
-    {
-      name: "description",
-      content:
-        "Learn about Parionyx Tech Solutions, our mission, values, and the team driving innovation in AI and automation.",
-    },
-  ];
+export async function clientLoader() {
+  const pageData = await client.fetch(aboutPageQuery);
+  
+  if (!pageData) {
+    throw new Response("About Page Not Found in CMS", { status: 404 });
+  }
+  
+  return { pageData };
 }
 
-export default function About() {
-  const values = [
-    {
-      icon: Target,
-      title: "Innovation First",
-      description: "Pushing boundaries with cutting-edge AI and automation technologies.",
-    },
-    {
-      icon: Users,
-      title: "Client-Centric",
-      description: "Building solutions tailored to your unique business challenges.",
-    },
-    {
-      icon: Award,
-      title: "Excellence",
-      description: "Delivering world-class quality in every project we undertake.",
-    },
-    {
-      icon: Zap,
-      title: "Speed & Agility",
-      description: "Rapid deployment without compromising on quality or security.",
-    },
-  ];
+export function meta({ data }: Route.MetaArgs) {
+  const pageData = data?.pageData;
+  if (!pageData) return [{ title: "About Us | Parionyx" }];
+  
+  return mapSeoMetadata(pageData.seo, {
+    title: "About Us - Parionyx Tech Solutions",
+    description: "Learn about Parionyx Tech Solutions, our mission, values, and the team driving innovation in AI and automation.",
+  });
+}
 
-  const team = [
-    {
-      name: "Aarzoo Panwar",
-      role: "Founder & CEO",
-      image: "/aarzoo-panwar.jpg",
-    },
-    {
-      name: "Abhishek Verma",
-      role: "CTO",
-      image: "/abhishek-verma.jpg",
-    },
-    {
-      name: "Amit Kumar",
-      role: "Head of AI",
-      image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&q=80",
-    },
-    {
-      name: "Neha Singh",
-      role: "Lead Designer",
-      image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&q=80",
-    },
-  ];
+const getIcon = (index: number) => {
+  const icons = [Target, Users, Award, Zap];
+  return icons[index % icons.length];
+};
+
+export default function About() {
+  const { pageData } = useLoaderData<typeof clientLoader>();
+  const { hero, narrative, values, team } = pageData;
 
   return (
     <div className={styles.page}>
-
-
+      
       <section className={styles.hero}>
         <div className={styles.heroContent}>
-          <h1 className={styles.title}>About Parionyx</h1>
-          <p className={styles.subtitle}>Building the Future of Business Automation</p>
+          <h1 className={styles.title}>{hero?.heading || "About Parionyx"}</h1>
+          <p className={styles.subtitle}>{hero?.subheading || "Building the Future of Business Automation"}</p>
         </div>
       </section>
 
-      <section className={styles.story}>
-        <div className={styles.container}>
-          <h2 className={styles.sectionTitle}>Our Story</h2>
-          <div className={styles.storyContent}>
-            <p>
-              Founded in 2026, Parionyx Tech Solutions emerged with a singular vision: to democratize enterprise-grade
-              AI and automation for businesses of all sizes. Based in the tech hub of Gurugram, we&apos;ve grown from a
-              small team of passionate engineers to a full-service digital transformation partner.
-            </p>
-            <p>
-              Today, we serve clients across the globe, delivering cutting-edge solutions in AI calling agents, custom
-              software development, CRM systems, and business automation. Our work has generated over $1 billions in
-              value for our clients, with 100+ automation systems running in production.
-            </p>
-            <p>
-              We believe technology should empower, not complicate. That's why every solution we build is designed with
-              the end user in mind—intuitive, powerful, and built to scale.
-            </p>
+      {narrative && (
+        <section className={styles.story}>
+          <div className={styles.container}>
+            <h2 className={styles.sectionTitle}>{narrative.title || "Our Story"}</h2>
+            <div className={styles.storyContent} style={{ color: "var(--color-text-muted)", fontSize: "1.1rem", lineHeight: 1.8 }}>
+              <PortableText value={narrative.body} />
+            </div>
           </div>
+        </section>
+      )}
+
+      {values && values.length > 0 && (
+        <section className={styles.values}>
+          <div className={styles.container}>
+            <h2 className={styles.sectionTitle}>Our Core Values</h2>
+            <div className={styles.valuesGrid}>
+              {values.map((val: any, index: number) => {
+                const IconComponent = getIcon(index);
+                return (
+                  <div key={index} className={styles.valueCard}>
+                    <div className={styles.iconWrapper}>
+                      <IconComponent className={styles.valueIcon} />
+                    </div>
+                    <h3 className={styles.valueTitle}>{val.title}</h3>
+                    <p className={styles.valueDescription}>{val.description}</p>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {team && team.length > 0 && (
+        <section className={styles.team}>
+          <div className={styles.container}>
+            <h2 className={styles.sectionTitle}>Meet the Team</h2>
+            <div className={styles.teamGrid}>
+              {team.map((member: any, index: number) => (
+                <div key={index} className={styles.teamCard}>
+                  <div className={styles.imageWrapper}>
+                    {member.image ? (
+                      <img 
+                        src={urlFor(member.image).width(300).height(300).fit("crop").auto("format").url()} 
+                        alt={member.image.alt || member.name} 
+                        className={member.image.alt ? styles.teamImage : ""} 
+                        style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                      />
+                    ) : (
+                      <div style={{ width: "100%", height: "100%", background: "#e2e8f0", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                        <span style={{ fontSize: "2rem", fontWeight: 700, color: "#94a3b8" }}>{member.name.charAt(0)}</span>
+                      </div>
+                    )}
+                  </div>
+                  <h3 className={styles.memberName}>{member.name}</h3>
+                  <p className={styles.memberRole}>{member.role}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <section className={styles.cta}>
+        <div className={styles.container}>
+          <h2 className={styles.ctaTitle}>Ready to transform your business?</h2>
+          <p className={styles.ctaText}>Let's discuss how we can build custom digital systems tailored for your operations.</p>
+          <Link to="/contact" className={styles.ctaButton}>Get in Touch</Link>
         </div>
       </section>
 
-      <section className={styles.values}>
-        <div className={styles.container}>
-          <h2 className={styles.sectionTitle}>Our Values</h2>
-          <div className={styles.valuesGrid}>
-            {values.map((value, index) => (
-              <div key={index} className={styles.valueCard}>
-                <value.icon className={styles.valueIcon} />
-                <h3 className={styles.valueTitle}>{value.title}</h3>
-                <p className={styles.valueDescription}>{value.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className={styles.team}>
-        <div className={styles.container}>
-          <h2 className={styles.sectionTitle}>Meet Our Team</h2>
-          <div className={styles.teamGrid}>
-            {team.map((member, index) => (
-              <div key={index} className={styles.teamCard}>
-                <img src={member.image} alt={member.name} className={styles.teamImage} />
-                <h3 className={styles.teamName}>{member.name}</h3>
-                <p className={styles.teamRole}>{member.role}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className={styles.location}>
-        <div className={styles.container}>
-          <h2 className={styles.sectionTitle}>Our Location</h2>
-          <div className={styles.locationCard}>
-            <p className={styles.address}>
-              <strong>Parionyx Tech Solutions</strong>
-              <br />
-              Sector 48, Gurugram
-              <br />
-              Haryana, India
-            </p>
-            <p className={styles.contact}>
-              Email: <a href="mailto:parionyx@gmail.com">parionyx@gmail.com</a>
-            </p>
-          </div>
-        </div>
-      </section>
+      <Footer />
     </div>
   );
 }

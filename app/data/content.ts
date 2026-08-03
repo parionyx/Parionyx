@@ -4,17 +4,15 @@ import {
   Code2,
   Bot,
   BarChart3,
-  Shield,
   Phone,
   Brain,
   Globe,
   Zap,
   Database,
   Cloud,
-  LineChart,
-  // CheckCircle,
-  // Clock,
-  // Users,
+  PenTool,
+  MessageSquare,
+  MapPin,
 } from "lucide-react";
 
 export const companyInfo = {
@@ -23,43 +21,48 @@ export const companyInfo = {
   email: "parionyx@gmail.com",
   location: "Sector 48, Gurugram, Haryana, India",
   socials: {
-    twitter: "https://twitter.com",
+    twitter: "https://twitter.com/parionyx",
     linkedin: "https://www.linkedin.com/company/parionyx-tech-solutions",
-    github: "https://github.com",
+    github: "https://github.com/parionyx",
   }
 };
 
 
 export const services = [
   {
-    title: "UI/UX & Graphic Design",
-    description: "Clean, intuitive interfaces and brand visuals that feel premium.",
+    title: "Website Development",
+    description: "High-performance business websites built for speed and SEO.",
+    Icon: Globe,
+  },
+  {
+    title: "Landing Page Development",
+    description: "Conversion-optimized landing pages that turn clicks into leads.",
+    Icon: Zap,
+  },
+  {
+    title: "Branding",
+    description: "Premium logo design and brand identities that establish authority.",
     Icon: Palette,
   },
   {
-    title: "Web & Software Development",
-    description: "Reliable, scalable systems using modern architectures.",
-    Icon: Code2,
+    title: "Google Business Profile",
+    description: "Local SEO and profile optimization to dominate local search.",
+    Icon: MapPin,
   },
   {
     title: "AI Automation",
-    description: "Practical AI that automates workflows and improves efficiency.",
+    description: "Autonomous agents and n8n workflows that run your business 24/7.",
     Icon: Bot,
   },
   {
-    title: "CRM Tools & Custom Systems",
-    description: "Custom CRM platforms tailored to your operations.",
-    Icon: BarChart3,
+    title: "WhatsApp Automation",
+    description: "Automated customer support and marketing directly on WhatsApp.",
+    Icon: MessageSquare,
   },
   {
-    title: "AI Calling Agents",
-    description: "AI agents for conversations and follow-ups at scale.",
-    Icon: Phone,
-  },
-  {
-    title: "Bulk SMS & WhatsApp Marketing",
-    description: "Bulk SMS & WhatsApp Marketing for your business.",
-    Icon: Shield,
+    title: "Custom CRM Development",
+    description: "Tailor-made CRMs and enterprise software that fit your exact workflow.",
+    Icon: Database,
   },
 ];
 
@@ -101,13 +104,13 @@ export const capabilities = [
   },
   {
     title: "Bulk SMS & WhatsApp Marketing",
-    description: "Bulk SMS & WhatsApp Marketing for your business.",
-    Icon: Cloud,
+    description: "Reach your audience at scale with targeted bulk SMS and WhatsApp campaigns.",
+    Icon: MessageSquare,
   },
   {
     title: "Branding & Design",
-    description: "Branding & Design for your business.",
-    Icon: LineChart,
+    description: "Craft compelling brand identities and visual systems that stand out.",
+    Icon: PenTool,
   },
 ];
 
@@ -199,8 +202,80 @@ export const serviceDetails: Record<string, {
   workflow: { title: string; desc: string }[];
   visualType: 'code' | 'dashboard' | 'flow' | 'mobile';
 }> = {
+  "website-development": {
+    title: "Website Development",
+    subtitle: "High-performance websites that drive revenue.",
+    description: "We engineer modern, fast, and SEO-optimized business websites using technologies like React and Next.js. Stop losing customers to slow, outdated WordPress sites.",
+    features: [
+      "Custom UI/UX Design",
+      "Sub-second Load Times",
+      "Technical SEO Built-in",
+      "Mobile-First Responsive"
+    ],
+    workflow: [
+      { title: "Strategy", desc: "Mapping user journeys and SEO targets." },
+      { title: "Design", desc: "Creating high-fidelity Figma prototypes." },
+      { title: "Develop", desc: "Writing clean, modular code." },
+      { title: "Launch", desc: "Deploying to edge networks." }
+    ],
+    visualType: 'code'
+  },
+  "landing-page-development": {
+    title: "Landing Page Development",
+    subtitle: "Turn ad spend into actual customers.",
+    description: "Laser-focused landing pages designed for one thing: conversion. We use data-driven psychology, A/B testing principles, and lightning-fast code to maximize your ROI.",
+    features: [
+      "Conversion Rate Optimization (CRO)",
+      "A/B Testing Ready",
+      "Integrated Lead Capture Forms",
+      "Analytics & Tracking Setup"
+    ],
+    workflow: [
+      { title: "Copywriting", desc: "Crafting compelling headlines and CTAs." },
+      { title: "Design", desc: "Structuring the page for maximum trust." },
+      { title: "Build", desc: "Developing the page for speed." },
+      { title: "Test", desc: "Ensuring perfect tracking." }
+    ],
+    visualType: 'mobile'
+  },
+  "branding": {
+    title: "Branding & Identity",
+    subtitle: "Look like the market leader you are.",
+    description: "We craft premium brand identities that establish immediate trust. From logos to complete design systems, we ensure your business looks professional across all touchpoints.",
+    features: [
+      "Logo & Identity Design",
+      "Brand Guidelines & Typography",
+      "Social Media Creatives",
+      "Marketing Collateral"
+    ],
+    workflow: [
+      { title: "Discovery", desc: "Understanding your brand values." },
+      { title: "Concepts", desc: "Exploring visual directions." },
+      { title: "Refinement", desc: "Perfecting the chosen identity." },
+      { title: "Guidelines", desc: "Delivering a comprehensive brand book." }
+    ],
+    visualType: 'mobile'
+  },
+  "google-business-profile": {
+    title: "Google Business Profile",
+    subtitle: "Dominate local search in your city.",
+    description: "If you aren't in the top 3 on Google Maps, you're losing money. We optimize and manage your Google Business Profile to drive consistent, high-intent local traffic to your door.",
+    features: [
+      "Profile Setup & Verification",
+      "Keyword Optimization",
+      "Weekly Posts & Updates",
+      "Review Management Strategy"
+    ],
+    workflow: [
+      { title: "Audit", desc: "Analyzing current local presence." },
+      { title: "Optimize", desc: "Updating all profile data and keywords." },
+      { title: "Publish", desc: "Posting photos, offers, and updates." },
+      { title: "Monitor", desc: "Tracking calls and direction requests." }
+    ],
+    visualType: 'dashboard'
+  },
   "ai-automation": {
-    title: "AI & Business Automation",
+    title: "AI Automation",
     subtitle: "Replace repetitive tasks with intelligent systems.",
     description: "We build autonomous agents and workflows that handle your operations 24/7. From customer support bots to complex data processing pipelines, our AI solutions reduce costs and eliminate human error.",
     features: [
@@ -217,46 +292,28 @@ export const serviceDetails: Record<string, {
     ],
     visualType: 'flow'
   },
-  "software-dev": {
-    title: "Custom Software Development",
-    subtitle: "Robust, scalable systems built for the enterprise.",
-    description: "We engineer high-performance backend systems and web applications using modern technologies like Rust, Go, and TypeScript. Our focus is on reliability, security, and speed.",
+  "whatsapp-automation": {
+    title: "WhatsApp Automation",
+    subtitle: "Engage customers where they already are.",
+    description: "Automate your customer support, sales, and marketing directly on WhatsApp. We build intelligent flows that qualify leads, answer FAQs, and drive sales automatically.",
     features: [
-      "Microservices Architecture",
-      "High-Performance Rust/Go Backends",
-      "Real-time Data Processing",
-      "Bank-Grade Security"
+      "Automated Lead Qualification",
+      "24/7 Customer Support",
+      "Broadcast Marketing Campaigns",
+      "CRM Integration"
     ],
     workflow: [
-      { title: "Specs", desc: "Defining technical requirements." },
-      { title: "Build", desc: "Agile development sprints." },
-      { title: "Test", desc: "Rigorous QA and load testing." },
-      { title: "Scale", desc: "Deployment to cloud infrastructure." }
+      { title: "Mapping", desc: "Designing conversation flows." },
+      { title: "Setup", desc: "Configuring the WhatsApp Business API." },
+      { title: "Integration", desc: "Connecting to your CRM or database." },
+      { title: "Launch", desc: "Testing and deploying the bot." }
     ],
-    visualType: 'code'
+    visualType: 'flow'
   },
-  "ui-ux-design": {
-    title: "Premium UI/UX Design",
-    subtitle: "Digital products that feel expensive and work intuitively.",
-    description: "We don't just make things look good; we design user journeys that convert. Our aesthetics are clean, modern, and purposeful, focusing on usability and brand authority.",
-    features: [
-      "User Research & Wireframing",
-      "Interactive Prototyping",
-      "Design Systems",
-      "Micro-animations & Interactions"
-    ],
-    workflow: [
-      { title: "Research", desc: "Understanding your user personas." },
-      { title: "Wireframe", desc: "Structuring the information flow." },
-      { title: "Design", desc: "High-fidelity UI with motion." },
-      { title: "Handoff", desc: "Pixel-perfect specs for developers." }
-    ],
-    visualType: 'mobile'
-  },
-  "crm-systems": {
-    title: "CRM & Enterprise Systems",
+  "custom-crm": {
+    title: "Custom CRM Development",
     subtitle: "Centralize your customer data and sales pipelines.",
-    description: "Custom CRM solutions tailored to your unique sales process. stop wrestling with generic tools; get a system that fits your business like a glove.",
+    description: "Stop wrestling with generic tools like Salesforce or Zoho. We build custom CRM solutions tailored to your unique sales process, integrating perfectly with how your team actually works.",
     features: [
       "Custom Pipeline Management",
       "Automated Lead Scoring",

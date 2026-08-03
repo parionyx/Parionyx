@@ -5,6 +5,8 @@ export const loader = ({ request }: LoaderFunctionArgs) => {
 
     const content = `User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /admin/*
 
 Sitemap: ${domain}/sitemap.xml
 `;

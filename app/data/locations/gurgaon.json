@@ -1,0 +1,35 @@
+{
+  "location": "Gurgaon",
+  "coordinates": {
+    "latitude": "28.4595",
+    "longitude": "77.0266"
+  },
+  "hero": {
+    "headline": "The Web Design Agency Trusted by Gurgaon's Top Startups",
+    "subheadline": "From Cyber City to Udyog Vihar, we engineer custom Next.js websites and AI automation systems that help local businesses scale faster."
+  },
+  "localContext": {
+    "title": "Why Gurgaon Businesses Choose Us",
+    "description": "Gurgaon is the tech hub of India. If your business relies on a slow, outdated WordPress site, you are losing clients to competitors in DLF Cyber City and Golf Course Road. We build lightning-fast React architecture that ranks on local maps.",
+    "hubs": ["Cyber Hub", "Udyog Vihar", "Golf Course Road", "Sohna Road"]
+  },
+  "caseStudy": {
+    "client": "Apex Real Estate Builders",
+    "problem": "Losing high-intent leads in the competitive Gurgaon real estate market due to slow loading speeds and lack of localized landing pages.",
+    "solution": "Built a headless Next.js portal integrated with an automated lead capture CRM, specifically targeting Golf Course Extension buyers.",
+    "metrics": [
+      { "label": "Increase in Local Leads", "value": "300%" },
+      { "label": "Page Load Time", "value": "1.2s" }
+    ]
+  },
+  "faqs": [
+    {
+      "question": "Are you physically located in Gurgaon?",
+      "answer": "Yes, our core team operates out of the NCR region. We frequently hold discovery sessions with clients near Cyber Hub and Golf Course Road."
+    },
+    {
+      "question": "Can you help our local business rank on Google Maps in Gurgaon?",
+      "answer": "Absolutely. Google Business Profile optimization and local SEO are baked into our web development process."
+    }
+  ]
+}

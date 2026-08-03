@@ -6,8 +6,22 @@ export const loader = ({ request }: LoaderFunctionArgs) => {
     // List of all static routes
     const routes = [
         { path: "/", changefreq: "weekly", priority: "1.0" },
+        { path: "/about", changefreq: "monthly", priority: "0.8" },
         { path: "/contact", changefreq: "monthly", priority: "0.8" },
-        // Add more routes here as the site grows
+        { path: "/faq", changefreq: "monthly", priority: "0.7" },
+        { path: "/pricing", changefreq: "weekly", priority: "0.9" },
+        { path: "/work", changefreq: "monthly", priority: "0.8" },
+        { path: "/blog", changefreq: "daily", priority: "0.8" },
+        { path: "/schedule", changefreq: "monthly", priority: "0.9" },
+        { path: "/terms", changefreq: "yearly", priority: "0.4" },
+        { path: "/privacy", changefreq: "yearly", priority: "0.4" },
+        { path: "/services/website-development", changefreq: "monthly", priority: "0.9" },
+        { path: "/services/landing-page-development", changefreq: "monthly", priority: "0.9" },
+        { path: "/services/branding", changefreq: "monthly", priority: "0.9" },
+        { path: "/services/google-business-profile", changefreq: "monthly", priority: "0.9" },
+        { path: "/services/ai-automation", changefreq: "monthly", priority: "0.9" },
+        { path: "/services/whatsapp-automation", changefreq: "monthly", priority: "0.9" },
+        { path: "/services/custom-crm", changefreq: "monthly", priority: "0.9" },
     ];
 
     const content = `<?xml version="1.0" encoding="UTF-8"?>

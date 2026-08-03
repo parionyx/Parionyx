@@ -223,4 +223,560 @@
     .navLinks {
         display: none;
     }
+
+    .navCta {
+        display: none;
+    }
+}
+
+/* ─── Hamburger Button ─── */
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 36px;
+    height: 36px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 8px;
+    transition: background 0.2s;
+}
+
+.hamburger:hover {
+    background: rgba(14, 165, 233, 0.08);
+}
+
+.bar {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: #0f1729;
+    border-radius: 9999px;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s;
+    transform-origin: center;
+}
+
+.barOpen1 {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.barOpen2 {
+    opacity: 0;
+    transform: scaleX(0);
+}
+
+.barOpen3 {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+@media (max-width: 768px) {
+    .hamburger {
+        display: flex;
+    }
+}
+
+/* ─── Mobile Overlay ─── */
+
+.mobileOverlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    z-index: 998;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.mobileOverlayVisible {
+    opacity: 1;
+}
+
+@media (max-width: 768px) {
+    .mobileOverlay {
+        display: block;
+        pointer-events: none;
+    }
+
+    .mobileOverlayVisible {
+        pointer-events: all;
+    }
+}
+
+/* ─── Mobile Drawer ─── */
+
+.mobileDrawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(320px, 85vw);
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(20px);
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    padding: 5rem 2rem 2rem;
+    gap: 1rem;
+    transform: translateX(100%);
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: -8px 0 40px rgba(0, 0, 0, 0.12);
+}
+
+.mobileDrawerOpen {
+    transform: translateX(0);
+}
+
+.mobileNavLinks {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.mobileNavLink {
+    display: block;
+    padding: 0.875rem 1rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #475569;
+    text-decoration: none;
+    border-radius: 10px;
+    transition: all 0.2s;
+}
+
+.mobileNavLink:hover {
+    background: rgba(14, 165, 233, 0.08);
+    color: #0ea5e9;
+}
+
+.mobileCtaButton {
+    display: block;
+    margin-top: auto;
+    background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+    color: white;
+    text-align: center;
+    padding: 1rem;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 1rem;
+    font-weight: 700;
+    font-size: 0.875rem;
+    /* var(--font-size-0) */
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.2),
+        0 4px 12px rgba(14, 165, 233, 0.3),
+        0 8px 24px rgba(14, 165, 233, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    /* var(--space-2) */
+    position: relative;
+    overflow: hidden;
+}
+
+.navCta::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 100%);
+    opacity: 0;
+    transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.navCta:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.3),
+        0 6px 16px rgba(14, 165, 233, 0.35),
+        0 12px 32px rgba(14, 165, 233, 0.25),
+        0 0 60px rgba(14, 165, 233, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4),
+        inset 0 0 20px rgba(255, 255, 255, 0.1);
+}
+
+.navCta:hover::before {
+    opacity: 1;
+}
+
+.navCta:active {
+    transform: translateY(0) scale(0.98);
+}
+
+@media (max-width: 768px) {
+    .navLinks {
+        display: none;
+    }
+
+    .navCta {
+        display: none;
+    }
+}
+
+/* ─── Hamburger Button ─── */
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 36px;
+    height: 36px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 8px;
+    transition: background 0.2s;
+}
+
+.hamburger:hover {
+    background: rgba(14, 165, 233, 0.08);
+}
+
+.bar {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: #0f1729;
+    border-radius: 9999px;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s;
+    transform-origin: center;
+}
+
+.barOpen1 {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.barOpen2 {
+    opacity: 0;
+    transform: scaleX(0);
+}
+
+.barOpen3 {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+@media (max-width: 768px) {
+    .hamburger {
+        display: flex;
+    }
+}
+
+/* ─── Mobile Overlay ─── */
+
+.mobileOverlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    z-index: 998;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.mobileOverlayVisible {
+    opacity: 1;
+}
+
+@media (max-width: 768px) {
+    .mobileOverlay {
+        display: block;
+        pointer-events: none;
+    }
+
+    .mobileOverlayVisible {
+        pointer-events: all;
+    }
+}
+
+/* ─── Mobile Drawer ─── */
+
+.mobileDrawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(320px, 85vw);
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(20px);
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    padding: 5rem 2rem 2rem;
+    gap: 1rem;
+    transform: translateX(100%);
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: -8px 0 40px rgba(0, 0, 0, 0.12);
+}
+
+.mobileDrawerOpen {
+    transform: translateX(0);
+}
+
+.mobileNavLinks {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.mobileNavLink {
+    display: block;
+    padding: 0.875rem 1rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #475569;
+    text-decoration: none;
+    border-radius: 10px;
+    transition: all 0.2s;
+}
+
+.mobileNavLink:hover {
+    background: rgba(14, 165, 233, 0.08);
+    color: #0ea5e9;
+}
+
+.mobileCtaButton {
+    display: block;
+    margin-top: auto;
+    background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+    color: white;
+    text-align: center;
+    padding: 1rem;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: all 0.3s;
+    box-shadow: 0 4px 16px rgba(14, 165, 233, 0.3);
+}
+
+.mobileCtaButton:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(14, 165, 233, 0.4);
+}
+
+/* ─── Mega Menu & Dropdowns (Desktop) ─── */
+
+.navItemWithDropdown {
+    position: relative;
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.navItemWithDropdown .navLink {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: #475569;
+}
+
+.chevron {
+    margin-left: 4px;
+    transition: transform 0.2s;
+    color: #94a3b8;
+}
+
+.navItemWithDropdown:hover .chevron {
+    transform: rotate(180deg);
+}
+
+.megaMenu {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    border-radius: 16px;
+    padding: 2rem;
+    width: max-content;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 100;
+}
+
+.navItemWithDropdown:hover .megaMenu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+.megaMenuGrid {
+    display: flex;
+    gap: 3rem;
+}
+
+.megaColumn h4 {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #94a3b8;
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+
+.megaLink {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    text-decoration: none;
+    padding: 0.75rem;
+    border-radius: 12px;
+    transition: all 0.2s;
+    margin-left: -0.75rem;
+    margin-right: -0.75rem;
+}
+
+.megaLink:hover {
+    background: rgba(14, 165, 233, 0.05);
+}
+
+.megaLink svg {
+    color: #0ea5e9;
+    margin-top: 2px;
+}
+
+.megaTitle {
+    display: block;
+    font-weight: 600;
+    color: #0f1729;
+    margin-bottom: 0.25rem;
+}
+
+.megaDesc {
+    display: block;
+    font-size: 0.85rem;
+    color: #64748b;
+}
+
+.simpleDropdown {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    border-radius: 12px;
+    padding: 0.5rem;
+    min-width: 150px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+}
+
+.navItemWithDropdown:hover .simpleDropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+.dropdownLink {
+    padding: 0.75rem 1rem;
+    text-decoration: none;
+    color: #475569;
+    font-weight: 500;
+    border-radius: 8px;
+    transition: all 0.2s;
+}
+
+.dropdownLink:hover {
+    background: rgba(14, 165, 233, 0.05);
+    color: #0ea5e9;
+}
+
+/* ─── Mobile Accordions ─── */
+
+.mobileAccordion {
+    display: flex;
+    flex-direction: column;
+}
+
+.mobileAccordionTrigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0.875rem 1rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #475569;
+    background: none;
+    border: none;
+    border-radius: 10px;
+    transition: all 0.2s;
+    cursor: pointer;
+    font-family: inherit;
+    text-align: left;
+}
+
+.mobileAccordionTrigger:hover {
+    background: rgba(14, 165, 233, 0.08);
+    color: #0ea5e9;
+}
+
+.mobileChevron {
+    color: #94a3b8;
+    transition: transform 0.3s;
+}
+
+.mobileChevronOpen {
+    transform: rotate(180deg);
+}
+
+.mobileAccordionContent {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-in-out;
+    padding-left: 1rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.mobileAccordionContentOpen {
+    max-height: 500px;
+}
+
+.mobileSubLink {
+    display: block;
+    padding: 0.75rem 1rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #64748b;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: all 0.2s;
+}
+
+.mobileSubLink:hover {
+    background: rgba(14, 165, 233, 0.05);
+    color: #0ea5e9;
 }

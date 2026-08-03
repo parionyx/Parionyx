@@ -1,0 +1,50 @@
+{
+  "industry": "Real Estate",
+  "hero": {
+    "headline": "Digital Solutions for Real Estate Builders & Brokers",
+    "subheadline": "Stop losing leads to slow response times. We build automated CRM pipelines and high-converting property landing pages engineered specifically for the real estate sector."
+  },
+  "painPoints": [
+    {
+      "title": "Lead Leakage",
+      "description": "Prospects fill out forms but your team takes hours to reply. By then, they've moved on to another builder."
+    },
+    {
+      "title": "Manual WhatsApp Follow-ups",
+      "description": "Your sales agents are using personal WhatsApp numbers to send brochures, making it impossible to track conversations centrally."
+    },
+    {
+      "title": "Poor Property Showcasing",
+      "description": "Your current website looks outdated and takes too long to load high-res property images."
+    }
+  ],
+  "features": [
+    {
+      "title": "Automated Lead Routing",
+      "description": "Instantly capture leads from Facebook Ads or 99Acres and assign them to the right broker based on budget or location."
+    },
+    {
+      "title": "WhatsApp CRM Integration",
+      "description": "Automatically send project brochures via the official WhatsApp Business API the second a lead enters your system."
+    }
+  ],
+  "caseStudy": {
+    "client": "Apex Builders",
+    "problem": "Losing 40% of their leads because their old WordPress site was slow, and their sales team was manually tracking leads on Excel sheets.",
+    "solution": "We built a lightning-fast Next.js website optimized for local SEO, and integrated a Custom Lead Management CRM.",
+    "metrics": [
+      { "label": "Increase in Lead Capture", "value": "300%" },
+      { "label": "Leads Lost", "value": "0" }
+    ]
+  },
+  "faqs": [
+    {
+      "question": "Can you integrate with MagicBricks and 99Acres?",
+      "answer": "Yes, we can parse incoming lead emails or use APIs to automatically push leads from these portals directly into your new Custom CRM."
+    },
+    {
+      "question": "Do you design landing pages for specific property launches?",
+      "answer": "Yes, we build high-converting, single-property landing pages optimized for Google Ads and Meta Lead Gen campaigns."
+    }
+  ]
+}

@@ -1,95 +1,98 @@
 /* Typography */
 html {
-  --font-display: 700 var(--font-size-fluid-3) var(--font-neo-grotesque);
-  --font-heading: 600 var(--font-size-fluid-2) var(--font-neo-grotesque);
-  --font-subheading: 500 var(--font-size-fluid-1) var(--font-neo-grotesque);
+  --font-display: 800 var(--font-size-fluid-3) var(--font-neo-grotesque);
+  --font-heading: 700 var(--font-size-fluid-2) var(--font-neo-grotesque);
+  --font-subheading: 600 var(--font-size-fluid-1) var(--font-neo-grotesque);
   --font-body: var(--font-size-fluid-0) var(--font-neo-grotesque);
   --font-caption: var(--font-size-0) var(--font-neo-grotesque);
   --font-code: var(--font-size-fluid-0) var(--font-monospace-code);
 }
 
 html {
-  /* Neutral colors - Ultra-minimalist gray scale */
-  --color-neutral-1: var(--gray-1);
-  --color-neutral-2: var(--gray-2);
-  --color-neutral-3: var(--gray-3);
-  --color-neutral-4: var(--gray-4);
-  --color-neutral-5: var(--gray-5);
-  --color-neutral-6: var(--gray-6);
-  --color-neutral-7: var(--gray-7);
-  --color-neutral-8: var(--gray-8);
-  --color-neutral-9: var(--gray-9);
-  --color-neutral-10: var(--gray-10);
-  --color-neutral-11: var(--gray-11);
-  --color-neutral-12: var(--gray-12);
-  --color-neutral-contrast: var(--gray-contrast);
+  /* Parionyx Design System V1 Tokens */
+  
+  /* Background & Surfaces */
+  --color-bg-light: #FAFAFA;
+  --color-bg-dark: #0A0A0A;
+  --color-surface-light: #FFFFFF;
+  --color-surface-dark: #111111;
+  --color-border-light: #E5E5E5;
+  --color-border-dark: #262626;
 
-  /* Primary Accent - Gold for premium, exclusive feel */
-  --color-accent-1: var(--amber-1);
-  --color-accent-2: var(--amber-2);
-  --color-accent-3: var(--amber-3);
-  --color-accent-4: var(--amber-4);
-  --color-accent-5: var(--amber-5);
-  --color-accent-6: var(--amber-6);
-  --color-accent-7: var(--amber-7);
-  --color-accent-8: var(--amber-8);
-  --color-accent-9: var(--amber-9);
-  --color-accent-10: var(--amber-10);
-  --color-accent-11: var(--amber-11);
-  --color-accent-12: var(--amber-12);
-  --color-accent-contrast: var(--amber-contrast);
+  /* Foreground / Text */
+  --color-text-primary: #171717;
+  --color-text-muted: #737373;
+  --color-text-primary-dark: #FFFFFF;
+  --color-text-muted-dark: #A3A3A3;
 
-  /* Secondary Accent - Neon Blue for futuristic tech feel */
-  --color-secondary-1: var(--cyan-1);
-  --color-secondary-2: var(--cyan-2);
-  --color-secondary-3: var(--cyan-3);
-  --color-secondary-4: var(--cyan-4);
-  --color-secondary-5: var(--cyan-5);
-  --color-secondary-6: var(--cyan-6);
-  --color-secondary-7: var(--cyan-7);
-  --color-secondary-8: var(--cyan-8);
-  --color-secondary-9: var(--cyan-9);
-  --color-secondary-10: var(--cyan-10);
-  --color-secondary-11: var(--cyan-11);
-  --color-secondary-12: var(--cyan-12);
-  --color-secondary-contrast: var(--cyan-contrast);
+  /* Brand Accents */
+  --color-brand-primary: #0070F3; /* Vercel Blue */
+  --color-brand-secondary: #8B5CF6; /* AI Purple */
+  
+  /* Radius System (Apple Style) */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
 
-  /* Error colors */
-  --color-error-1: var(--red-1);
-  --color-error-2: var(--red-2);
-  --color-error-3: var(--red-3);
-  --color-error-4: var(--red-4);
-  --color-error-5: var(--red-5);
-  --color-error-6: var(--red-6);
-  --color-error-7: var(--red-7);
-  --color-error-8: var(--red-8);
-  --color-error-9: var(--red-9);
-  --color-error-10: var(--red-10);
-  --color-error-11: var(--red-11);
-  --color-error-12: var(--red-12);
-  --color-error-contrast: var(--red-contrast);
+  /* Shadow System (Stripe / Linear Style) */
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.05);
+  --shadow-lg: 0 12px 32px rgba(0,0,0,0.08);
+  --shadow-glow: 0 0 32px rgba(0, 112, 243, 0.15);
 
-  /* Success colors */
-  --color-success-1: var(--green-1);
-  --color-success-2: var(--green-2);
-  --color-success-3: var(--green-3);
-  --color-success-4: var(--green-4);
-  --color-success-5: var(--green-5);
-  --color-success-6: var(--green-6);
-  --color-success-7: var(--green-7);
-  --color-success-8: var(--green-8);
-  --color-success-9: var(--green-9);
-  --color-success-10: var(--green-10);
-  --color-success-11: var(--green-11);
-  --color-success-12: var(--green-12);
-  --color-success-contrast: var(--green-contrast);
+  /* Spacing Scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-32: 128px;
 
-  /* Parionyx Dark Mode Brand Colors */
-  --color-deep-obsidian: #0B0D10;
-  --color-electric-cobalt: #2D5BFF;
-  --color-plasma-teal: #00F5D4;
-  --color-cloud-dancer: #F0EEE9;
-  --color-slate-ui: #2B2F36;
-  --color-signal-blue: #3B7BFF;
-  --color-neon-lime: #B6FF3B;
+  /* Radix UI & Design System Bridge Mapping */
+  --color-neutral-1: light-dark(#FAFAFA, #0A0A0A);
+  --color-neutral-2: light-dark(#F5F5F5, #121212);
+  --color-neutral-3: light-dark(#E5E5E5, #1E1E1E);
+  --color-neutral-4: light-dark(#D4D4D4, #2A2A2A);
+  --color-neutral-5: light-dark(#A3A3A3, #3F3F46);
+  --color-neutral-6: light-dark(#737373, #52525B);
+  --color-neutral-7: light-dark(#52525B, #71717A);
+  --color-neutral-8: light-dark(#3F3F46, #A1A1AA);
+  --color-neutral-9: light-dark(#27272A, #D4D4D8);
+  --color-neutral-10: light-dark(#18181B, #E4E4E7);
+  --color-neutral-11: light-dark(#737373, #A3A3A3);
+  --color-neutral-12: light-dark(#171717, #FFFFFF);
+  --color-neutral-contrast: light-dark(#FFFFFF, #000000);
+
+  --color-accent-1: light-dark(#F0F9FF, #030712);
+  --color-accent-2: light-dark(#E0F2FE, #0B1530);
+  --color-accent-3: light-dark(#BAE6FD, #11224D);
+  --color-accent-4: light-dark(#7DD3FC, #17326A);
+  --color-accent-5: light-dark(#38BDF8, #1D4488);
+  --color-accent-6: light-dark(#0EA5E9, #2457A7);
+  --color-accent-7: light-dark(#0284C7, #2E6BC5);
+  --color-accent-8: light-dark(#0369A1, #3C82E3);
+  --color-accent-9: light-dark(#0070F3, #0070F3);
+  --color-accent-10: light-dark(#0062D2, #1F80FA);
+  --color-accent-11: light-dark(#0054B4, #4796FF);
+  --color-accent-12: light-dark(#003E8A, #75B0FF);
+  --color-accent-contrast: #FFFFFF;
+
+  --color-secondary-1: light-dark(#FAF5FF, #090514);
+  --color-secondary-2: light-dark(#F3E8FF, #150B2D);
+  --color-secondary-3: light-dark(#E9D5FF, #231249);
+  --color-secondary-4: light-dark(#D8B4FE, #321A64);
+  --color-secondary-5: light-dark(#C084FC, #422380);
+  --color-secondary-6: light-dark(#A78BFA, #532E9C);
+  --color-secondary-7: light-dark(#8B5CF6, #8B5CF6);
+  --color-secondary-8: light-dark(#7C3AED, #9D74FF);
+  --color-secondary-9: light-dark(#6D28D9, #B18CFF);
+  --color-secondary-10: light-dark(#5B21B6, #C4A5FF);
+  --color-secondary-11: light-dark(#4C1D95, #D7BFFF);
+  --color-secondary-12: light-dark(#2E1065, #EADFFF);
+  --color-secondary-contrast: #FFFFFF;
 }
